@@ -1,0 +1,103 @@
+import type { Dict } from "./types";
+
+// Факты — с сайтов компаний (facebase.ru, foxriver.ae, октябрь 2026) и из задач команды в NikitOS.
+export const enCases: Dict["cases"] = {
+  h1: "Cases",
+  lead: "Companies from the BuildToLaunch portfolio: what they do and how the product works. Figures are taken from the companies' own websites.",
+  homeTitle: "Cases",
+  homeLead: "Companies from our portfolio in influencer marketing and Dubai real estate.",
+  all: "All cases",
+  visit: "Visit website",
+  industryLabel: "Industry",
+  marketLabel: "Market",
+  items: [
+    {
+      slug: "facebase",
+      name: "facebase",
+      url: "https://facebase.ru",
+      meta: {
+        title: "facebase case: influencer marketing service",
+        description: "How facebase works: turnkey influencer campaigns for brands, paid integrations for bloggers, six platforms and payment per result. BuildToLaunch case.",
+      },
+      tagline: "Influencer marketing service for brands and bloggers",
+      industry: "Marketing technology",
+      market: "Russia",
+      h1: "facebase: influencer marketing service",
+      lead:
+        "facebase is a service for advertising with bloggers in Russia. Brands delegate campaigns turnkey — from strategy to report — and bloggers find paid integrations, complete them in a personal account and get paid to a bank card. The BuildToLaunch team designed the product's accounts, admin panel and onboarding, and runs influencer campaigns for its own startups through facebase.",
+      aboutTitle: "What the company does",
+      about: [
+        { t: "For brands", p: "facebase takes on the whole campaign: strategy and analysis, blogger search and vetting, negotiations, product delivery to authors, documents and ad labeling, monitoring and a final report with statistics for every blogger. Campaign goals are awareness, leads and sales or content for ads and social media." },
+        { t: "For bloggers", p: "Bloggers with 500 or more subscribers add their channels, receive invitations to campaigns and complete tasks from a catalog of brand briefs. Rewards go to an internal wallet and are paid out to Russian bank cards. Experience points, a rating and contests keep bloggers active; a referral program pays 10% of a friend's first reward." },
+        { t: "Platforms and verticals", p: "Campaigns run on VK, Telegram, YouTube, TikTok, Max and Dzen. Key verticals are EdTech, B2B SaaS, local food service, real estate and consumer goods." },
+      ],
+      featuresTitle: "How the product works",
+      features: [
+        { t: "Turnkey campaigns", d: "Seven stages from strategy to report with a personal account manager." },
+        { t: "Payment per result", d: "Fixed fee, barter, CPM, CPC or a share of sales." },
+        { t: "Automatic labeling", d: "Ad labeling and statistics collection without manual work." },
+        { t: "Blogger account", d: "Channels, tasks, wallet and payouts in one place." },
+        { t: "Gamification", d: "Experience points, rating and contests for bloggers." },
+        { t: "Partner programs", d: "Referral and ambassador programs for bloggers and online schools." },
+      ],
+      factsTitle: "Facts",
+      facts: [
+        { k: "Market", v: "Russia; CIS — coming soon" },
+        { k: "Platforms", v: "VK, Telegram, YouTube, TikTok, Max, Dzen" },
+        { k: "Entry for bloggers", v: "from 500 subscribers" },
+        { k: "Recognition", v: "Product Radar: Product of the week #1" },
+        { k: "On the market since", v: "2024" },
+      ],
+      factsNote: "According to facebase.ru",
+      roleTitle: "What BuildToLaunch did",
+      role: [
+        { t: "Product design", d: "Personal accounts for brands and bloggers, onboarding, tutorial and achievements." },
+        { t: "Payment models", d: "Barter, CPC, CPM and revenue share in the advertiser account, payment provider integrations." },
+        { t: "Admin panel", d: "Task review and campaign management for facebase managers." },
+        { t: "Website and AI visibility", d: "Website updates and preparation for AI search answers." },
+      ],
+      services: ["webapps", "influencers", "geo"],
+    },
+    {
+      slug: "fox-river",
+      name: "Fox River",
+      url: "https://www.foxriver.ae",
+      meta: {
+        title: "Fox River case: holiday homes in Dubai",
+        description: "How Fox River works: furnished homes for monthly stays across Dubai, free consultations for guests and a dashboard with monthly reports for owners.",
+      },
+      tagline: "Holiday home rentals in Dubai",
+      industry: "Real estate and short-term rentals",
+      market: "Dubai, UAE",
+      h1: "Fox River: holiday home rentals in Dubai",
+      lead:
+        "Fox River is a Dubai holiday home operator that rents furnished apartments, with a focus on guests who stay for a month or longer. Guests choose a home in a catalog of Dubai neighborhoods and get a free consultation, while property owners hand over their apartments and follow occupancy and results in a personal dashboard. The BuildToLaunch team built the company's website and ran its social media marketing.",
+      aboutTitle: "What the company does",
+      about: [
+        { t: "For guests", p: "A catalog of furnished homes from studios to three-bedroom apartments with filters by area and number of rooms. Guests send a request and get a free consultation to choose a home for a monthly or longer stay, from budget to luxury." },
+        { t: "For property owners", p: "Fox River consults owners on attracting guests and increasing rental income. Owners see occupancy and performance in a personal dashboard, receive a detailed report by email every month and talk to a support team on WhatsApp." },
+        { t: "Locations", p: "Dubai Marina, Downtown, Business Bay, JBR, JLT, JVC, Palm Jumeirah, Al Furjan, Creek Harbour and other areas of Dubai, with area guides on the website." },
+      ],
+      featuresTitle: "How the product works",
+      features: [
+        { t: "Property catalog", d: "Search by area and number of rooms, from studio to three bedrooms." },
+        { t: "Area guides", d: "Descriptions of Dubai neighborhoods to help guests choose." },
+        { t: "Free consultation", d: "Guests and owners get advice before they decide." },
+        { t: "Owner dashboard", d: "Occupancy and key metrics of the property in real time." },
+        { t: "Monthly reports", d: "A detailed report for every owner by email." },
+        { t: "Support on WhatsApp", d: "A dedicated team answers guests and owners." },
+      ],
+      factsTitle: "Facts",
+      facts: [
+        { k: "Occupancy rate", v: "90%" },
+        { k: "Experience", v: "10 years" },
+        { k: "Clients", v: "more than 1,000" },
+        { k: "Stay format", v: "monthly and longer" },
+      ],
+      factsNote: "According to foxriver.ae",
+      roleTitle: "What BuildToLaunch did",
+      role: [{"t": "Website", "d": "Company website with a catalog of homes filtered by area and number of rooms, Dubai area guides, consultation requests and a section for property owners."}, {"t": "Marketing (SMM)", "d": "Promotion of Fox River on Instagram, Facebook and Telegram: content for guests and property owners."}],
+      services: ["websites", "uae", "geo"],
+    },
+  ],
+};

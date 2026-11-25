@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  BuildToLaunch — токены shadcn/ui.
+  Палитра в духе Notion: тёплый белый лист, графитовый текст, без цветных акцентов.
+  Тёмная тема — те же роли токенов, класс .dark на <html>.
+*/
+:root {
+  --radius: 0.75rem;
+
+  --background: #ffffff;
+  --foreground: #2f2e2b;
+  --card: #ffffff;
+  --card-foreground: #2f2e2b;
+  --popover: #ffffff;
+  --popover-foreground: #2f2e2b;
+  --primary: #1f6fd1;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f2;
+  --secondary-foreground: #2f2e2b;
+  --muted: #f7f7f5;
+  --muted-foreground: #6f6e69;
+  --accent: #efefed;
+  --accent-foreground: #2f2e2b;
+  --border: #e9e9e7;
+  --input: #e3e3e0;
+  --ring: #1f6fd1;
+
+  --line: rgb(55 53 47 / 0.06);
+  --bar: #e4e4e1;
+  --bar-strong: #1f6fd1;
+  /* акцент: синий в светлой теме, оранжевый в тёмной */
+  --brand: #1f6fd1;
+  --brand-foreground: #ffffff;
+  --brand-soft: rgb(31 111 209 / 0.09);
+  --brand-glow: rgb(31 111 209 / 0.35);
+  --spot: rgb(55 53 47 / 0.05);
+  --overlay: rgb(15 15 15 / 0.45);
+}
+
+.dark {
+  --background: #191919;
+  --foreground: #e9e9e7;
+  --card: #1f1f1f;
+  --card-foreground: #e9e9e7;
+  --popover: #252525;
+  --popover-foreground: #e9e9e7;
+  --primary: #ff8a3d;
+  --primary-foreground: #191919;
+  --secondary: #252525;
+  --secondary-foreground: #e9e9e7;
+  --muted: #202020;
+  --muted-foreground: #9b9a97;
+  --accent: #2a2a2a;
+  --accent-foreground: #e9e9e7;
+  --border: #2f2f2f;
+  --input: #373737;
+  --ring: #ff8a3d;
+
+  --line: rgb(255 255 255 / 0.05);
+  --bar: #343434;
+  --bar-strong: #ff8a3d;
+  --brand: #ff8a3d;
+  --brand-foreground: #191919;
+  --brand-soft: rgb(255 138 61 / 0.12);
+  --brand-glow: rgb(255 138 61 / 0.4);
+  --spot: rgb(255 255 255 / 0.05);
+  --overlay: rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", "Readex Pro Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "Readex Pro Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss03";
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  html[lang="ar"] body { font-family: var(--font-arabic); line-height: 1.75; }
+  ::selection { background: var(--brand-soft); color: inherit; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 6px; }
+}
+
+/* Заголовки в духе Notion: плотные, жирные, без декоративности */
+.display { font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; hyphens: auto; overflow-wrap: break-word; }
+.title { font-weight: 650; letter-spacing: -0.022em; line-height: 1.12; }
+html[lang="ar"] .display,
+html[lang="ar"] .title { letter-spacing: 0; line-height: 1.3; }
+
+/* Недельная сетка, продолжающая трек запуска */
+.weeks-bg {
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+/* Точечная сетка в hero, как бумага в блокноте */
+.dots-bg {
+  background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.panel-muted { background: var(--muted); border-color: var(--border); }
+
+/* ───────── Логотип: сердце дорисовывается при наведении ───────── */
+.logo-mark .lobe {
+  fill: var(--foreground);
+  fill-opacity: 0.16;
+  transition: fill 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), fill-opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.logo-mark .body { fill: var(--foreground); }
+.logo-link:hover .logo-mark .lobe,
+.logo-link:focus-visible .logo-mark .lobe {
+  fill: var(--brand);
+  fill-opacity: 1;
+}
+
+/* ───────── Анимации (по мотивам 21st.dev, только CSS) ───────── */
+
+/* 1. Blur-in: слова заголовка проявляются из размытия при загрузке */
+.blur-word {
+  display: inline-block;
+  max-width: 100%;
+  animation: blur-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 0.07s);
+}
+@keyframes blur-in { from { opacity: 0; filter: blur(10px); transform: translateY(0.25em); } to { opacity: 1; filter: none; transform: none; } }
+.fade-in { animation: fade-up 0.7s ease-out both; animation-delay: var(--d, 0.35s); }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* 2. Трек запуска: полосы прорастают по очереди */
+.track-bar {
+  inset-inline-start: calc((var(--from) - 1) / 12 * 100%);
+  width: calc((var(--to) - var(--from) + 1) / 12 * 100%);
+  transform-origin: left center;
+  animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 0.12s + 0.5s);
+}
+[dir="rtl"] .track-bar { transform-origin: right center; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.track-launch { animation: fade-up 0.5s ease-out 1.4s both; }
+
+/* 3. Появление блоков при прокрутке — scroll-driven, без JS; где не поддерживается, блоки просто видны */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+/* 4. Бегущая строка возможностей */
+.marquee { mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+[dir="rtl"] .marquee-track { animation-direction: reverse; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* 5. Spotlight: мягкая подсветка карточки за курсором */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -200px), var(--spot), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* 6. Блик на основной кнопке */
+.shine { position: relative; overflow: hidden; }
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+.dark .shine::after { background: linear-gradient(110deg, transparent 35%, rgb(0 0 0 / 0.12) 50%, transparent 65%); }
+.shine:hover::after { transform: translateX(120%); }
+
+/* 7. Переключатель темы: иконка поворачивается при смене */
+.theme-icon { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s; }
+
+/* 8. Попап с Calendly и Typeform */
+dialog.modal { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; margin: auto; overflow: visible; }
+dialog.modal::backdrop { background: var(--overlay); backdrop-filter: blur(4px); }
+dialog.modal[open] .modal-box { animation: modal-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+dialog.modal[open]::backdrop { animation: backdrop-in 0.28s ease both; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+html:has(dialog.modal[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-word, .fade-in, .track-bar, .track-launch, .reveal, .marquee-track,
+  dialog.modal[open] .modal-box, dialog.modal[open]::backdrop { animation: none !important; }
+  .shine::after { display: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ───────── FAQ: нативный <details>, текст ответа всегда в HTML ───────── */
+.faq summary { list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .chev { transition: transform 0.2s ease; }
+.faq details[open] .chev { transform: rotate(45deg); }
+
+/* Меню и выбор языка без JavaScript */
+.dropdown > summary { list-style: none; cursor: pointer; }
+.dropdown > summary::-webkit-details-marker { display: none; }
+
+/* Цифры в арабской версии — западные, но в изоляции направления */
+.num { unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+
+/* ───────── Вау-слой: акцент, свечение, луч по рамке, консоль агентов ───────── */
+
+/* Пульс точки «Запуск» на треке */
+.launch-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid var(--brand);
+  animation: pulse-ring 1.8s ease-out 1.6s infinite;
+  opacity: 0;
+}
+@keyframes pulse-ring { 0% { transform: scale(0.6); opacity: 0.8; } 100% { transform: scale(2.2); opacity: 0; } }
+
+/* Hero: мягкое свечение акцентного цвета, которое следует за курсором */
+.hero-glow { position: relative; isolation: isolate; }
+.hero-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(640px 420px at 50% 42%, var(--brand-soft), transparent 70%),
+    radial-gradient(900px 420px at 50% -10%, var(--brand-soft), transparent 70%);
+}
+
+/* Луч, бегущий по рамке карточки (по мотивам Border Beam с 21st.dev) */
+@property --beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.border-beam { position: relative; }
+.border-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 290deg, var(--brand-glow) 320deg, var(--brand) 345deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: beam 6s linear infinite;
+}
+@keyframes beam { to { --beam-angle: 360deg; } }
+
+/* Полоса прогресса чтения в шапке — scroll-driven, без JS */
+.scroll-progress { position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: var(--brand); transform-origin: 0 50%; transform: scaleX(0); }
+[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes progress { to { transform: scaleX(1); } }
+
+/* Консоль AI-агентов: строки печатаются по очереди, когда блок в экране */
+.console { --console-accent: #8ab4ff; }
+.dark .console { --console-accent: #ffb27a; }
+.console-line { animation: type-in 0.4s steps(12, end) both; animation-delay: calc(var(--n) * 0.45s + 0.3s); }
+@supports (animation-timeline: view()) {
+  .console-line { animation: type-in linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--n) * 7%) entry calc(30% + var(--n) * 7%); }
+}
+@keyframes type-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+.console-caret { animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+
+/* Подчёркивание-«маркер» акцентным цветом для ссылок в тексте */
+.text-link { background: linear-gradient(var(--brand-soft), var(--brand-soft)) no-repeat 0 100% / 100% 0.35em; transition: background-size 0.25s; }
+.text-link:hover { background-size: 100% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .launch-dot::after, .border-beam::after, .console-line, .console-caret { animation: none !important; }
+  .scroll-progress { display: none; }
+}
